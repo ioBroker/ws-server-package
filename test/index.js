@@ -7,7 +7,8 @@
  * `tsc`, and have been missing from a release before).
  */
 
-const { existsSync, readFileSync } = require('node:fs');
+const { existsSync, readdirSync, readFileSync } = require('node:fs');
+const { isBuiltin } = require('node:module');
 const { join } = require('node:path');
 const { ok, strictEqual, deepStrictEqual } = require('node:assert');
 
@@ -88,5 +89,32 @@ describe('public API', () => {
         it('only ships the build and the license', () => {
             deepStrictEqual(packageJson.files, ['build/', 'LICENSE']);
         });
+
+        it('declares every package the build loads at runtime', () => {
+            // A package that is only resolvable because another one pulls it in works here and in most
+            // installations, but not where npm nests it below the adapter: `passport` was missing and
+            // web failed to start with "Cannot find module 'passport'"
+            const missing = new Set();
+            for (const file of jsFiles(join(root, 'build'))) {
+                for (const [, request] of readFileSync(file, 'utf8').matchAll(/require\("([^"]+)"\)/g)) {
+                    if (request.startsWith('.') || isBuiltin(request)) {
+                        continue;
+                    }
+                    const parts = request.split('/');
+                    const name = request.startsWith('@') ? `${parts[0]}/${parts[1]}` : parts[0];
+                    if (!packageJson.dependencies[name]) {
+                        missing.add(`${name} (${file.slice(root.length + 1)})`);
+                    }
+                }
+            }
+            deepStrictEqual([...missing], [], 'required by the build but not listed in "dependencies"');
+        });
     });
 });
+
+/** All .js files below `dir`, except the bundled browser client, which node never loads */
+function jsFiles(dir) {
+    return readdirSync(dir, { recursive: true })
+        .filter(name => name.endsWith('.js') && !name.endsWith('socket.io.js'))
+        .map(name => join(dir, name));
+}
