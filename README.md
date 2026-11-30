@@ -84,7 +84,7 @@ Every data point has a `q` (quality) attribute.
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 5.0.10 (2026-11-30)
 * (@GermanBluefox) Improved authentication
 
 ### 5.0.9 (2026-11-30)
