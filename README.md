@@ -84,6 +84,9 @@ Every data point has a `q` (quality) attribute.
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Improved authentication
+
 ### 5.0.9 (2026-11-30)
 * (@GermanBluefox) Fixed: `passport` was loaded by `SocketWS` but not declared as a dependency. Where npm installed it
   below the adapter instead of at the top level, the adapter (e.g. web 9.7.0) failed to start with
