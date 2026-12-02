@@ -84,6 +84,9 @@ Every data point has a `q` (quality) attribute.
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The socket answers `extendObject` (socket-classes 2.13.0, with the same right `object.write` as `setObject`); before, a client calling it waited for ever
+
 ### 5.0.10 (2026-11-30)
 * (@GermanBluefox) Improved authentication
 

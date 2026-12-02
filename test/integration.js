@@ -90,6 +90,21 @@ describe('integration', function () {
             );
         });
 
+        it('answers extendObject (before socket-classes 2.13 only admin did, the client waited for ever)', async () => {
+            const { port, adapter } = await startServer();
+            const extended = [];
+            adapter.extendForeignObject = (id, obj, options, cb) => {
+                extended.push([id, obj, options?.user]);
+                setImmediate(() => cb(null, { id }));
+            };
+
+            const client = await connect(port);
+            const [error] = await client.emit('extendObject', 'my.0.state', { common: { desc: 'new' } });
+
+            strictEqual(error, null);
+            deepStrictEqual(extended, [['my.0.state', { common: { desc: 'new' } }, 'system.user.admin']]);
+        });
+
         it('publishes a state change only to the clients whose pattern matches', async () => {
             const { port } = await startServer();
             const subscribed = await connect(port, { name: 'subscribed' });
