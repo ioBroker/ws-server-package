@@ -84,7 +84,7 @@ Every data point has a `q` (quality) attribute.
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 5.0.12 (2026-12-05)
 * (@GermanBluefox) The delivered browser client `socket.io.js` (`@iobroker/ws` 3.1.4) works again in Safari before 16.4 (iOS/iPadOS 15 and older): it contained a class static block, so the file could not be parsed there and vis-2 stayed on its loading screen (ioBroker/ioBroker.web#750)
 
 ### 5.0.11 (2026-12-02)
