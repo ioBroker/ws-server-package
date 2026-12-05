@@ -84,7 +84,7 @@ Every data point has a `q` (quality) attribute.
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 5.1.0 (2026-12-05)
 * (@GermanBluefox) Long requests no longer end with "timeout" after 30 seconds: the server (`@iobroker/ws-server` 4.6.0) reports every 5 seconds the requests that are still being worked on, and the delivered browser client (`@iobroker/ws` 3.2.0) keeps waiting for them, up to 10 minutes. This made the export of large vis-2 projects stop without a message (ioBroker/ioBroker.vis-2#760)
 
 ### 5.0.12 (2026-12-05)
